@@ -1,0 +1,125 @@
+---
+title: "SPC"
+author: "Kittitouch Tantiwong"
+date: "2025-12-09"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Q1
+
+The specification for the output voltage on a dry cell after manufacture is 9.00±0.25V. Thirty consecutively manufactured units were tested prior to carrying out a production run. The mean and standard deviation are 9.10V and 0.06V, respectively. Calculate the appropriate capability indices. Do you consider it safe to proceed with the production run?
+
+Justify your decisionThe specification for the output voltage on a dry cell after manufacture is 9.00±0.25V. Thirty consecutively manufactured units were tested prior to carrying out a production run. The mean and standard deviation are 9.10V and 0.06V, respectively.
+
+Calculate the appropriate capability indices. Do you consider it safe to proceed with the production run? Justify your decision
+
+```{r SPC}
+## I choose the c_m,c_mk since it a short-term data "Thirty consecutively manufactured units"
+
+## Given data
+target <- 9.00
+usl <- 9.25
+lsl <- 8.75
+s_mean <- 9.10
+sd <- 0.06
+
+
+## Calculate the cm = telerance band / nature spred
+
+c_m <- (usl-lsl)/ (6*sd) ## c_m according to the standard is safty to proceed
+
+
+## Calculate the cmk = min(usl-x_bar/3sd, lsl-x_bar/3sd )
+
+c_mk <- min((usl-s_mean)/(3*sd), (s_mean-lsl)/(3*sd)) ## it is not saft to produce
+
+print(c_m)
+print(c_mk)
+
+```
+
+## Q2
+
+1.  The specification for the output voltage on a dry cell after manufacture is 9.00 ±0.50V. 25 consecutively manufactured units were tested prior to carrying out a production run. The mean and standard deviation are 9.17V and 0.094V, respectively. Calculate the appropriate capability indices. Do you consider it safe to proceed with the production run? Justify your decision.
+
+```{r SPC}
+## I choose the c_m,c_mk since it a short-term data "25 consecutively manufactured units"
+
+## Given data
+target <- 9.00
+usl <- 9.50
+lsl <- 8.50
+s_mean <- 9.17
+sd <- 0.0094
+
+
+## Calculate the cm = telerance band / nature spred
+
+c_m <- (usl-lsl)/ (6*sd) ## c_m according to the standard is safty to proceed
+
+
+## Calculate the cmk = min(usl-x_bar/3sd, lsl-x_bar/3sd )
+
+c_mk <- min((usl-s_mean)/(3*sd), (s_mean-lsl)/(3*sd)) ## it is not saft to produce
+
+print(c_m)
+print(c_mk)
+
+```
+
+2.  In a tyre manufacturing plant, 15 tyres were inspected every half hour and the total number of nonconformities was recorded, as shown in the following table. Calculate the control chart lines for c chart (number of nonconformities) and u chart (number of nonconformities per uni
+
+```{r SPC}
+install.packages("qcc")
+library(qcc)
+
+
+
+m <- 14     # Number of subgroupsง
+n <- 15     # Sample size per group (constant)งที่)
+Sum_c <- 55 # sum of defective
+
+c_data <- c(3, 4, 5, 3, 4, 3, 5, 4, 3, 4, 5, 3, 4, 2)
+
+```
+
+##c chart
+
+```{r SPC}
+
+# 1. Create the qcc object for the c chart
+c_chart_result <- qcc(
+  data = c_data,  # The number of defects (c) in each subgroup
+  type = "c",     # Specifies a c chart
+  size = n,       # Subgroup size (required by the function)
+  plot = TRUE,    # Displays the chart immediately
+  title = "c Chart for Tyre Defects (Number of Defects)"
+)
+
+# 2. Print the results to see the calculated CL, UCL, and LCL
+print(c_chart_result)
+
+```
+
+## u Chart
+
+```{r SPC}
+# Use the same data: c_data, m, n
+
+# 1. Create the qcc object for the u chart
+u_chart_result <- qcc(
+  data = c_data,  # The number of defects (c) in each subgroup
+  type = "u",     # Specifies a u chart
+  size = n,       # **Crucial:** The subgroup size (n=15) is used to calculate DPU and control limits.
+  plot = TRUE,    # Displays the chart immediately
+  title = "u Chart for Tyre Defects (Defects Per Unit)"
+)
+
+# 2. Print the results to see the calculated CL, UCL, and LCL
+print(u_chart_result)
+
+```
