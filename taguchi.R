@@ -26,3 +26,8 @@ L_a2 <- k * msd_c2
 
 print(L_a1)
 print(L_a2)
+
+
+
+## hi 
+print("hi")
